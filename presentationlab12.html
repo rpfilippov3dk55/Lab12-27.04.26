@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converted from Markdown</title>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      line-height: 1.6; 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 20px;
+      color: #333;
+    }
+    h1, h2, h3 { color: #333; margin-top: 1.5em; margin-bottom: 0.5em; }
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.2em; }
+    code { 
+      background: #f4f4f4; 
+      padding: 2px 4px; 
+      border-radius: 3px; 
+      font-family: 'Courier New', monospace;
+    }
+    pre { 
+      background: #f4f4f4; 
+      padding: 15px; 
+      border-radius: 5px; 
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      line-height: 1.4;
+    }
+    blockquote { 
+      border-left: 4px solid #ddd; 
+      margin: 1em 0; 
+      padding-left: 20px; 
+      color: #666;
+      font-style: italic;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f5f5f5;
+      font-weight: bold;
+    }
+    ul, ol {
+      margin: 1em 0;
+      padding-left: 2em;
+    }
+    li {
+      margin: 0.5em 0;
+    }
+  </style>
+</head>
+<body>
+<p>Презентация к лабораторной работе №12
+Программирование в командном процессоре ОС UNIX
+Слайд 1: Титульный
+Лабораторная работа №12
+Программирование в командном процессоре ОС UNIX
+Студент: Филиппов Рудольф Павлович 
+Группа: НБИбд-02-25</p>
+<p>Слайд 2: Цель работы
+Изучить основы программирования в оболочке bash</p>
+<p>Научиться создавать командные файлы (скрипты)</p>
+<p>Освоить работу с переменными, циклами, условиями и аргументами командной строки</p>
+<p>Слайд 3: Что такое Shell?
+Командная оболочка — интерпретатор команд пользователя</p>
+<p>Примеры: sh, csh, ksh, bash</p>
+<p>BASH = Bourne Again SHell (стандарт в Linux)</p>
+<p>Ключевая идея: автоматизация рутинных задач</p>
+<p>Слайд 4: Структура скрипта bash
+bash
+#!/bin/bash          # shebang — указание интерпретатора</p>
+<h1>Комментарии</h1>
+<p>var=&quot;Hello&quot;          # переменная
+echo $var            # вывод
+if [ -f &quot;$file&quot; ]; then
+    echo &quot;Файл существует&quot;
+fi
+Слайд 5: Результат задания 1
+Резервная копия самого себя</p>
+<p>Директория: ~/backup</p>
+<p>Архиватор: tar.gz</p>
+<p>Команда: tar -czf &quot;$BACKUP_DIR/$BACKUP_NAME&quot; &quot;$0&quot;</p>
+<p>bash
+$ ./backup_self.sh
+Резервная копия создана: /home/user/backup/backup_self_20260427_153022.tar.gz
+Слайд 6: Результат задания 2
+Обработка &gt;10 аргументов</p>
+<p>Использованы спецпеременные:</p>
+<p>$# — количество</p>
+<p>$@ — все аргументы</p>
+<p>цикл for arg in &quot;$@&quot;</p>
+<p>bash
+$ ./show_args.sh 1 2 3 4 5 6 7 8 9 10 11 12
+Всего передано аргументов: 12
+Аргумент 1: 1 ... Аргумент 12: 12
+Слайд 7: Результат задания 3
+Аналог ls без ls</p>
+<p>Логика работы:</p>
+<p>Перебор файлов в каталоге (for file in &quot;$dir&quot;/*)</p>
+<p>Проверка прав (-r, -w, -x)</p>
+<p>Определение типа (-d или -f)</p>
+<p>Вывод: имя файла, права, тип (DIR/FILE)</p>
+<p>Слайд 8: Результат задания 4
+Подсчёт файлов по формату</p>
+<p>bash
+count=$(find &quot;$DIR&quot; -maxdepth 1 -type f -iname &quot;*$EXT&quot; | wc -l)
+Пример:</p>
+<p>bash
+$ ./count_by_ext.sh .jpg ~/Pictures
+Формат: .jpg
+Количество: 14
+Слайд 9: Основные выводы
+Научились создавать и запускать bash-скрипты
+Освоили работу с аргументами ($@, $#)
+Применили условия if и циклы for
+Использовали test, find, wc для работы с файлами</p>
+<p>Bash — мощный инструмент автоматизации в UNIX/Linux</p>
+<p>Слайд 10: Спасибо за внимание!
+Вопросы?</p>
+
+</body>
+</html>
